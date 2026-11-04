@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>OFFSIDE.</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="screen home" id="home" aria-label="Homepage">
+    <div class="home-video" aria-hidden="true">
+      <iframe title="FIFA World Cup moments" src="https://player.vimeo.com/video/1217041962?background=1&autoplay=1&muted=1&loop=1&dnt=1" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>
+    </div>
+    <h1 class="home-title">OFFSIDE.</h1>
+    <button class="menu-trigger" data-menu type="button">Menu</button>
+    <button class="explore" id="explore" type="button">Explore <span class="explore-arrow" aria-hidden="true"></span></button>
+  </section>
+
+  <section class="screen archive" id="archive" aria-label="World Cup ball carousel" aria-hidden="true">
+    <div class="archive-video" aria-hidden="true">
+      <iframe id="archiveVideo" title="World Cup archive footage" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>
+    </div>
+    <button class="archive-brand" id="brandBtn" type="button" aria-label="Go to OFFSIDE homepage">OFFSIDE.</button>
+    <button class="menu-trigger" data-menu type="button">Menu</button>
+    <div class="archive-story" id="story">
+      <button class="archive-test" id="testBall" type="button">TEST THE BALL ↗</button>
+      <div class="archive-year" id="year">2010</div>
+      <h2 class="archive-name" id="ballName">Jabulani</h2>
+      <p class="archive-copy"><span id="copyIntro"></span><span id="copyExtra"></span><button class="more" id="more" type="button" aria-expanded="false">see more.</button></p>
+    </div>
+    <div class="ball-rail" id="rail" aria-label="Drag, scroll, or use arrow keys to browse balls"></div>
+    <div class="archive-controls" aria-label="Browse balls">
+      <button id="archivePrev" type="button" aria-label="Previous ball">←</button>
+      <span id="archiveCount"></span>
+      <button id="archiveNext" type="button" aria-label="Next ball">→</button>
+    </div>
+  </section>
+
+  <section class="game-screen" id="gameScreen" aria-label="World Cup goal challenge" aria-hidden="true">
+    <header class="game-top">
+      <button class="game-back" id="gameBack" type="button">← OFFSIDE.</button>
+      <span class="game-top-center" id="gameTopLabel">2010 / JABULANI</span>
+      <button class="game-help" id="gameHelp" type="button">HOW TO PLAY ↗</button>
+    </header>
+
+    <div class="game-panel game-tutorial" id="gameTutorial">
+      <div class="game-label">TEST THE BALL</div>
+      <h2 class="game-heading">RECREATE THE MOMENT.</h2>
+      <p class="game-blurb">Aim left or right. Hold to power up. Release to shoot.</p>
+      <div class="tutorial-symbol" role="group" aria-label="Choose a World Cup ball">
+        <button id="tutorialBallPrev" class="tutorial-ball-arrow" type="button" aria-label="Previous ball">←</button>
+        <div class="tutorial-ball"><img id="tutorialBallImage" alt="2010 Jabulani World Cup football"></div>
+        <button id="tutorialBallNext" class="tutorial-ball-arrow" type="button" aria-label="Next ball">→</button>
+      </div>
+      <p id="tutorialBallName" class="tutorial-ball-name" aria-live="polite"></p>
+      <p id="gameProgress" class="game-progress"></p>
+      <fieldset class="difficulty" aria-label="Choose difficulty">
+        <legend>DIFFICULTY</legend>
+        <label><input type="radio" name="difficulty" value="easy"><span>EASY</span></label>
+        <label><input type="radio" name="difficulty" value="medium" checked><span>MEDIUM</span></label>
+        <label><input type="radio" name="difficulty" value="hard"><span>HARD</span></label>
+      </fieldset>
+      <button class="tutorial-start" id="tutorialStart" type="button">START THE CHALLENGE →</button>
+    </div>
+
+    <div class="game-panel game-play" id="gamePlay" hidden>
+      <div class="game-stage-text">
+        <p class="game-stage-eyebrow" id="gameChallengeYear"></p>
+        <h2 class="game-stage-title" id="gameChallengeName"></h2>
+        <p class="game-stage-hint" id="gameChallengeHint"></p>
+      </div>
+      <div class="game-field" id="gameField" aria-label="Football goal. Use the arrow buttons or keyboard to aim.">
+        <svg class="field-lines" viewBox="0 0 800 480" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 450L160 220H640L750 450M198 220L224 160H576L602 220M50 450H750" fill="none" stroke="#a9a9a9" stroke-width="2"/>
+          <path class="aim-trajectory" id="aimTrajectory" d="" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="7 7"/>
+        </svg>
+        <div class="goal-frame" id="goalFrame"></div>
+        <div class="goal-marker" id="goalMarker" aria-hidden="true"></div>
+        <div class="game-player goal-keeper" id="keeper"><img src="images/goalkeeper.png" alt=""></div>
+        <div class="game-player game-defender" id="defender"><img src="images/defender.png" alt=""></div>
+        <div class="game-orb" id="gameOrb"><img id="gameOrbImage" alt="Selected World Cup football" src="images/jabulani.png"></div>
+        <div class="field-score" id="fieldScore"></div>
+        <div class="field-timer" id="fieldTimer"></div>
+      </div>
+      <div class="game-control-area">
+        <div class="aim-control" aria-label="Aim controls">
+          <button id="aimLeft" type="button" aria-label="Aim left">←</button>
+          <span>AIM</span>
+          <button id="aimRight" type="button" aria-label="Aim right">→</button>
+        </div>
+        <div class="game-power">
+          <div class="power-header"><span>POWER</span><span id="powerValue">0%</span></div>
+          <div class="power-track"><div class="power-fill" id="powerFill"></div></div>
+        </div>
+        <button class="kick-button" id="kickButton" type="button">HOLD TO KICK</button>
+      </div>
+      <div class="game-status" id="gameStatus" aria-live="polite"></div>
+      <button class="commentary-toggle" id="commentaryToggle" type="button" aria-expanded="false">MATCH AUDIO ↗</button>
+      <div class="commentary-player" id="commentaryPlayer" hidden>
+        <button class="commentary-close" id="commentaryClose" type="button" aria-label="Close match audio">×</button>
+        <a id="commentaryLink" target="_blank" rel="noopener noreferrer">OPEN MATCH AUDIO ON YOUTUBE ↗</a>
+      </div>
+    </div>
+
+    <div class="game-panel game-result" id="gameResult" hidden>
+      <div class="result-eyebrow" id="resultEyebrow"></div>
+      <h2 class="result-headline" id="resultHeadline"></h2>
+      <p class="result-description" id="resultDescription"></p>
+      <div class="result-score" id="resultScore"></div>
+      <div class="shot-analysis" id="shotAnalysis"></div>
+      <div class="result-video" id="resultVideo" hidden>
+        <a id="resultVideoLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Watch the real World Cup moment on YouTube"><img id="resultThumbnail" alt=""><span class="video-play" aria-hidden="true">▶</span><span class="video-label">WATCH ON YOUTUBE ↗</span></a>
+      </div>
+      <div class="result-actions">
+        <button class="primary" id="resultAgain" type="button">PLAY AGAIN</button>
+        <button id="resultNext" type="button">NEXT BALL →</button>
+        <button id="resultBack" type="button">BACK TO ARCHIVE</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-overlay" id="menu" role="dialog" aria-label="Menu" aria-modal="true" aria-hidden="true">
+    <div class="menu-header"><strong>OFFSIDE.</strong><button class="menu-close" id="closeMenu" type="button" aria-label="Close menu">Close ×</button></div>
+    <nav class="menu-links">
+      <button data-nav="home" type="button">HOME</button>
+      <button data-nav="archive" type="button">INDEX</button>
+      <button data-nav="game" type="button">TEST THE BALL</button>
+      <button data-nav="about" type="button">ABOUT</button>
+    </nav>
+    <div class="about-copy" id="aboutCopy">An interactive exploration of FIFA World Cup ball design.</div>
+  </div>
+</main>
+</body>
+</html>
