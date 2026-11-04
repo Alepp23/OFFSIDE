@@ -80,6 +80,22 @@ const footballs = [
     player:"Paul Pogba", minute:"59'", scoreBefore:"FRA 2 : 1 CRO", score:"FRANCE 3 — 1 CROATIA",
     distance:"EDGE OF BOX · REBOUND · TELSTAR MECHTA", metres:18, side:-1, video:"fJG1AB53JZM",
     goalText:"Paul Pogba's rebound finish in the 2018 World Cup final."
+  },
+  {
+    year:"2022", name:"Al Rihla", image:"images/alrihla.png",
+    intro:"Al Rihla was the official match ball of the 2022 World Cup in Qatar.",
+    extra:" Its colours and patterns drew inspiration from Qatar's culture, architecture and flag. Al Hilm, a special variant, was used for the final.",
+    player:"Lionel Messi", minute:"23'", scoreBefore:"ARG 0 : 0 FRA", score:"ARGENTINA 1 — 0 FRANCE",
+    distance:"11 M · PENALTY · AL HILM", metres:11, side:1, penalty:true, video:"Mxkg3qLIPC8",
+    goalText:"Lionel Messi's opening penalty in the 2022 World Cup final."
+  },
+  {
+    year:"2026", name:"Trionda", image:"images/trionda.png",
+    intro:"Trionda was the official match ball of the 2026 World Cup in Canada, Mexico and the United States.",
+    extra:" Its flowing graphics celebrate the three host nations. Trionda Final was used for the final four matches.",
+    player:"Ferran Torres", minute:"106'", scoreBefore:"ESP 0 : 0 ARG", score:"SPAIN 1 — 0 ARGENTINA",
+    distance:"≈ 7.3 M · TRIONDA FINAL", metres:7.3, side:-1, video:"6HaHNYjngE",
+    goalText:"Ferran Torres' winning goal in the 2026 World Cup final."
   }
 ];
 
@@ -93,7 +109,7 @@ const tournamentVideos = {
   "1982":"100323619", "1986":"1004113318", "1990":"1065897386",
   "1994":"479251399", "1998":"88212201", "2002":"479251240",
   "2006":"43521166", "2010":"13301302", "2014":"479025282",
-  "2018":"280352226"
+  "2018":"280352226", "2022":"782604490", "2026":"1224030115"
 };
 // Some broadcasts are 4:3 or square. Scale each player so its picture
 // covers the screen instead of showing the player's empty side bars.
@@ -101,7 +117,7 @@ const tournamentVideoFits = {
   "1982":"four-three", "1986":"four-three", "1990":"four-three",
   "1994":"square", "1998":"four-three", "2002":"square",
   "2006":"four-three", "2010":"wide", "2014":"square",
-  "2018":"letterbox"
+  "2018":"letterbox", "2022":"wide", "2026":"wide"
 };
 // The original photos are preserved. These masks hide only their white borders.
 const ballMasks = {
@@ -111,7 +127,8 @@ const ballMasks = {
   "1994":"ellipse(48.9% 48.3% at 50.1% 49.6%)",
   "1998":"ellipse(49.5% 49.5% at 50% 50%)",
   "2002":"ellipse(48.6% 48.8% at 49.7% 50%)",
-  "2006":"ellipse(44.8% 45.1% at 50.4% 50.4%)"
+  "2006":"ellipse(44.8% 45.1% at 50.4% 50.4%)",
+  "2022":"ellipse(45% 45% at 50% 50%)"
 };
 const progressKey = "offside-recreated-moments-v1";
 function readProgress() {
